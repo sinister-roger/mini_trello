@@ -28,19 +28,15 @@ for (let task of tasks) {
   const para = document.createElement("p");
   div.appendChild(taskTitle);
   div.appendChild(para);
+  taskTitle.textContent = task.title;
+  para.textContent = task.description;
 
   if (task.status === "todo") {
     toDo.appendChild(div);
-    taskTitle.textContent = task.title;
-    para.textContent = task.description;
   } else if (task.status === "in-progress") {
     inProgress.appendChild(div);
-    taskTitle.textContent = task.title;
-    para.textContent = task.description;
   } else {
     doneTask.appendChild(div);
-    taskTitle.textContent = task.title;
-    para.textContent = task.description;
   }
 }
 

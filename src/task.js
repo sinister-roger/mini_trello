@@ -25,7 +25,7 @@
 //Create and Return a task
 function createTask(inputTitle, inputDescription, inputStatus) {
   const task = {
-    id: Date.now(),
+    id: crypto.randomUUID(),
     title: inputTitle,
     description: inputDescription,
     status: inputStatus,

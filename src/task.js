@@ -1,3 +1,12 @@
+const toDo = document.querySelector("#todo-list");
+const inProgress = document.querySelector("#in-progress-list");
+const doneTask = document.querySelector("#done-list");
+// toDo.textContent = "here p"
+// inProgress.textContent = "here dp"
+// doneTask.textContent = "here ddfp"
+
+
+
 //Create and Return a task
 function createTask(inputTitle, inputDescription, inputStatus) {
   const task = {

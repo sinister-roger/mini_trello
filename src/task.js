@@ -45,17 +45,23 @@ tasks.push(createTask("create a video", "intro video", "done"));
 for (let task of tasks) {
   //   console.log(task.title);
   //   console.log(task.status);
-
-  console.log(task.id);
+  // console.log(task.id);
 }
 
 //take the id of the second task
 const secondId = tasks.at(1).id;
-console.log(secondId);
+// console.log(secondId);
 
 // find the task inside tha array using id
 let findResult = tasks.find((task) => {
   return task.id === secondId;
 });
 
-console.log(findResult);
+// console.log(findResult);
+
+//create a new array that excludes the task with the particular id
+let newTasks = tasks.filter((task) => {
+  return task.id !== secondId;
+});
+
+console.log(newTasks);

@@ -1,27 +1,3 @@
-// const task_1 = {
-//   title: "making food",
-//   description: "cake for birthday",
-//   status: "todo",
-// };
-// const task_2 = {
-//   title: "reading manga",
-//   description: "vagabond",
-//   status: "in-progress",
-// };
-// const task_3 = {
-//   title: "editing a video",
-//   description: "intro video for client",
-//   status: "done",
-// };
-
-// const tasks = [task_1, task_2, task_3];
-
-// console.log(task_1.title);
-// console.log(task_2.description);
-// console.log(task_3.status);
-
-// console.log(array.length);
-
 //Create and Return a task
 function createTask(inputTitle, inputDescription, inputStatus) {
   const task = {
@@ -41,7 +17,6 @@ tasks.push(createTask("create a video", "intro video", "done"));
 // console.log(tasks);
 
 //iterate using loop
-
 for (let task of tasks) {
   //   console.log(task.title);
   //   console.log(task.status);
@@ -59,10 +34,21 @@ let findResult = tasks.find((task) => {
 
 // console.log(findResult);
 
-//create a new array that excludes the task with the particular id
- tasks = tasks.filter((task) => {
+//create a new array that excludes the task with the particular id or deleting the task
+tasks = tasks.filter((task) => {
   return task.id !== secondId;
 });
-
-
 console.log(tasks);
+
+// update task
+function updateTask(taskId, newStatus) {
+  let findTask = tasks.find((task) => {
+    return task.id === taskId;
+  });
+  if (findTask === undefined) {
+    return;
+  }
+  findTask.status = newStatus;
+}
+
+//updateTask(secondId, "todo");

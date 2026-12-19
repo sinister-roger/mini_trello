@@ -1,11 +1,6 @@
 const toDo = document.querySelector("#todo-list");
 const inProgress = document.querySelector("#in-progress-list");
 const doneTask = document.querySelector("#done-list");
-// toDo.textContent = "here p"
-// inProgress.textContent = "here dp"
-// doneTask.textContent = "here ddfp"
-
-
 
 //Create and Return a task
 function createTask(inputTitle, inputDescription, inputStatus) {
@@ -27,9 +22,26 @@ tasks.push(createTask("create a video", "intro video", "done"));
 
 //iterate using loop
 for (let task of tasks) {
-  //   console.log(task.title);
-  //   console.log(task.status);
-  // console.log(task.id);
+  //create elements for to-do
+  const div = document.createElement("div");
+  const taskTitle = document.createElement("h3");
+  const para = document.createElement("p");
+  div.appendChild(taskTitle);
+  div.appendChild(para);
+
+  if (task.status === "todo") {
+    toDo.appendChild(div);
+    taskTitle.textContent = task.title;
+    para.textContent = task.description;
+  } else if (task.status === "in-progress") {
+    inProgress.appendChild(div);
+    taskTitle.textContent = task.title;
+    para.textContent = task.description;
+  } else {
+    doneTask.appendChild(div);
+    taskTitle.textContent = task.title;
+    para.textContent = task.description;
+  }
 }
 
 //take the id of the second task

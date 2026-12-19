@@ -34,7 +34,7 @@ function createTask(inputTitle, inputDescription, inputStatus) {
 }
 
 //automatically store the task
-const tasks = [];
+let tasks = [];
 tasks.push(createTask("Buy groceries", "Buy milk and eggs", "todo"));
 tasks.push(createTask("do homework", "math algebra", "in-progress"));
 tasks.push(createTask("create a video", "intro video", "done"));
@@ -60,8 +60,9 @@ let findResult = tasks.find((task) => {
 // console.log(findResult);
 
 //create a new array that excludes the task with the particular id
-let newTasks = tasks.filter((task) => {
+ tasks = tasks.filter((task) => {
   return task.id !== secondId;
 });
 
-console.log(newTasks);
+
+console.log(tasks);

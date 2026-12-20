@@ -2,6 +2,13 @@ const toDo = document.querySelector("#todo-list");
 const inProgress = document.querySelector("#in-progress-list");
 const doneTask = document.querySelector("#done-list");
 
+// selecting the form inputs
+const form = document.querySelector("form");
+const taskTitle = document.querySelector("#task-title");
+const taskDescription = document.querySelector("#description");
+const taskStatus = document.querySelector("#task-status");
+
+
 //Create and Return a task
 function createTask(inputTitle, inputDescription, inputStatus) {
   const task = {
@@ -15,7 +22,7 @@ function createTask(inputTitle, inputDescription, inputStatus) {
 
 //automatically store the task
 let tasks = [];
-tasks.push(createTask("Buy groceries", "Buy milk and eggs", "todo"));
+tasks.push(createTask("Buy groceries", "Buy milk and eggs", "in-progress"));
 tasks.push(createTask("do homework", "math algebra", "in-progress"));
 tasks.push(createTask("create a video", "intro video", "done"));
 // console.log(tasks);

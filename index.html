@@ -9,6 +9,38 @@
   </head>
   <body>
     <h1>Mini Trello</h1>
+    <form>
+      <div>
+        <label for="task-title">Task:</label>
+        <input
+          type="text"
+          id="task-title"
+          name="task-title"
+          placeholder="Enter the task"
+        />
+      </div>
+      <div>
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="5"
+          cols="40"
+          placeholder="Describe your task..."
+        >
+        </textarea>
+      </div>
+      <div>
+        <label for="task-status">Status</label>
+        <select id="task-status" name="task-status">
+          <option>todo</option>
+          <option>in-progress</option>
+          <option>done</option>
+        </select>
+        <input type="submit" />
+      </div>
+    </form>
+
     <section>
       <h2>To Do</h2>
       <div id="todo-list"></div>

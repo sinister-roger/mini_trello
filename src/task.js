@@ -11,6 +11,17 @@ const taskStatus = document.querySelector("#task-status");
 //Eventlistener for form
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  let inputTitle;
+  let inputDescription;
+  let inputStatus;
+  inputTitle = taskTitle.value;
+  inputDescription = taskDescription.value;
+  inputStatus = taskStatus.value;
+
+  const value =createTask(inputTitle, inputDescription, inputStatus)
+  tasks.push(value); 
+  
+  renderTasks()
 });
 
 //Create and Return a task
@@ -24,12 +35,8 @@ function createTask(inputTitle, inputDescription, inputStatus) {
   return task;
 }
 
-//automatically store the task
 let tasks = [];
-tasks.push(createTask("Buy groceries", "Buy milk and eggs", "in-progress"));
-tasks.push(createTask("do homework", "math algebra", "in-progress"));
-tasks.push(createTask("create a video", "intro video", "done"));
-// console.log(tasks);
+
 
 // update task
 function updateTask(taskId, newStatus) {
@@ -43,9 +50,9 @@ function updateTask(taskId, newStatus) {
 }
 
 //take the id of the second task
-const secondId = tasks.at(1).id;
+// const secondId = tasks.at(1).id;
 
-updateTask(secondId, "done");
+// updateTask(secondId, "done");
 
 function renderTasks() {
   toDo.textContent = "";
@@ -55,12 +62,12 @@ function renderTasks() {
   for (let task of tasks) {
     //create elements for to-do
     const div = document.createElement("div");
-    const taskTitle = document.createElement("h3");
+    const taskElement = document.createElement("h3");
     const para = document.createElement("p");
-    div.appendChild(taskTitle);
+    div.appendChild(taskElement);
     div.appendChild(para);
 
-    taskTitle.textContent = task.title;
+    taskElement.textContent = task.title;
     para.textContent = task.description;
 
     if (task.status === "todo") {

@@ -18,10 +18,16 @@ form.addEventListener("submit", (event) => {
   inputDescription = taskDescription.value;
   inputStatus = taskStatus.value;
 
-  const value =createTask(inputTitle, inputDescription, inputStatus)
-  tasks.push(value); 
-  
-  renderTasks()
+  //stopping user to put empty value
+  if (inputTitle.trim() === "") return;
+
+  const value = createTask(inputTitle, inputDescription, inputStatus);
+  tasks.push(value);
+
+  renderTasks();
+
+  //reset the form cab be reset with the .value
+  form.reset();
 });
 
 //Create and Return a task
@@ -36,7 +42,6 @@ function createTask(inputTitle, inputDescription, inputStatus) {
 }
 
 let tasks = [];
-
 
 // update task
 function updateTask(taskId, newStatus) {
@@ -79,8 +84,6 @@ function renderTasks() {
     }
   }
 }
-
-renderTasks();
 
 // find the task inside tha array using id
 // let findResult = tasks.find((task) => {

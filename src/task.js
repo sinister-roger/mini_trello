@@ -8,6 +8,10 @@ const taskTitle = document.querySelector("#task-title");
 const taskDescription = document.querySelector("#description");
 const taskStatus = document.querySelector("#task-status");
 
+//Eventlistener for form
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+});
 
 //Create and Return a task
 function createTask(inputTitle, inputDescription, inputStatus) {

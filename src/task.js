@@ -20,7 +20,6 @@ tasks.push(createTask("do homework", "math algebra", "in-progress"));
 tasks.push(createTask("create a video", "intro video", "done"));
 // console.log(tasks);
 
-
 // update task
 function updateTask(taskId, newStatus) {
   let findTask = tasks.find((task) => {
@@ -37,30 +36,33 @@ const secondId = tasks.at(1).id;
 
 updateTask(secondId, "done");
 
+function renderTasks() {
+  toDo.textContent = "";
+  inProgress.textContent = "";
+  doneTask.textContent = "";
 
-toDo.textContent =""
-inProgress.textContent =""
-doneTask.textContent =""
+  for (let task of tasks) {
+    //create elements for to-do
+    const div = document.createElement("div");
+    const taskTitle = document.createElement("h3");
+    const para = document.createElement("p");
+    div.appendChild(taskTitle);
+    div.appendChild(para);
 
-for (let task of tasks) {
-  //create elements for to-do
-  const div = document.createElement("div");
-  const taskTitle = document.createElement("h3");
-  const para = document.createElement("p");
-  div.appendChild(taskTitle);
-  div.appendChild(para);
-  
-  taskTitle.textContent = task.title;
-  para.textContent = task.description;
+    taskTitle.textContent = task.title;
+    para.textContent = task.description;
 
-  if (task.status === "todo") {
-    toDo.appendChild(div);
-  } else if (task.status === "in-progress") {
-    inProgress.appendChild(div);
-  } else {
-    doneTask.appendChild(div);
+    if (task.status === "todo") {
+      toDo.appendChild(div);
+    } else if (task.status === "in-progress") {
+      inProgress.appendChild(div);
+    } else {
+      doneTask.appendChild(div);
+    }
   }
 }
+
+renderTasks();
 
 // find the task inside tha array using id
 // let findResult = tasks.find((task) => {

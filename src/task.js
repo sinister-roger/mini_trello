@@ -20,42 +20,6 @@ tasks.push(createTask("do homework", "math algebra", "in-progress"));
 tasks.push(createTask("create a video", "intro video", "done"));
 // console.log(tasks);
 
-//iterate using loop
-for (let task of tasks) {
-  //create elements for to-do
-  const div = document.createElement("div");
-  const taskTitle = document.createElement("h3");
-  const para = document.createElement("p");
-  div.appendChild(taskTitle);
-  div.appendChild(para);
-  taskTitle.textContent = task.title;
-  para.textContent = task.description;
-
-  if (task.status === "todo") {
-    toDo.appendChild(div);
-  } else if (task.status === "in-progress") {
-    inProgress.appendChild(div);
-  } else {
-    doneTask.appendChild(div);
-  }
-}
-
-//take the id of the second task
-const secondId = tasks.at(1).id;
-// console.log(secondId);
-
-// find the task inside tha array using id
-let findResult = tasks.find((task) => {
-  return task.id === secondId;
-});
-
-// console.log(findResult);
-
-//create a new array that excludes the task with the particular id or deleting the task
-tasks = tasks.filter((task) => {
-  return task.id !== secondId;
-});
-console.log(tasks);
 
 // update task
 function updateTask(taskId, newStatus) {
@@ -68,4 +32,43 @@ function updateTask(taskId, newStatus) {
   findTask.status = newStatus;
 }
 
-//updateTask(secondId, "todo");
+//take the id of the second task
+const secondId = tasks.at(1).id;
+
+updateTask(secondId, "done");
+
+
+toDo.textContent =""
+inProgress.textContent =""
+doneTask.textContent =""
+
+for (let task of tasks) {
+  //create elements for to-do
+  const div = document.createElement("div");
+  const taskTitle = document.createElement("h3");
+  const para = document.createElement("p");
+  div.appendChild(taskTitle);
+  div.appendChild(para);
+  
+  taskTitle.textContent = task.title;
+  para.textContent = task.description;
+
+  if (task.status === "todo") {
+    toDo.appendChild(div);
+  } else if (task.status === "in-progress") {
+    inProgress.appendChild(div);
+  } else {
+    doneTask.appendChild(div);
+  }
+}
+
+// find the task inside tha array using id
+// let findResult = tasks.find((task) => {
+//   return task.id === secondId;
+// });
+
+// deleting the task
+// tasks = tasks.filter((task) => {
+//   return task.id !== secondId;
+// });
+// console.log(tasks);

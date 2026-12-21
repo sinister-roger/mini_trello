@@ -54,11 +54,7 @@ function updateTask(taskId, newStatus) {
   findTask.status = newStatus;
 }
 
-//take the id of the second task
-// const secondId = tasks.at(1).id;
-
-// updateTask(secondId, "done");
-
+//show task to webpage
 function renderTasks() {
   toDo.textContent = "";
   inProgress.textContent = "";
@@ -75,6 +71,27 @@ function renderTasks() {
     div.appendChild(para);
     div.appendChild(delButton);
 
+    const select = document.createElement("select");
+    const option1 = document.createElement("option");
+    const option2 = document.createElement("option");
+    const option3 = document.createElement("option");
+
+    select.appendChild(option1);
+    select.appendChild(option2);
+    select.appendChild(option3);
+
+    div.appendChild(select);
+
+    option1.textContent = "todo";
+    option2.textContent = "in-progress";
+    option3.textContent = "done";
+
+    option1.value = "todo";
+    option2.value = "in-progress";
+    option3.value = "done";
+
+    select.value = task.status;
+
     taskElement.textContent = task.title;
     para.textContent = task.description;
     delButton.textContent = "Delete";
@@ -87,6 +104,7 @@ function renderTasks() {
       doneTask.appendChild(div);
     }
 
+    //delete task
     delButton.addEventListener("click", () => {
       let taskId = task.id;
       tasks = tasks.filter((task) => {
@@ -98,13 +116,5 @@ function renderTasks() {
   }
 }
 
-// find the task inside tha array using id
-// let findResult = tasks.find((task) => {
-//   return task.id === secondId;
-// });
-
-// deleting the task
-// tasks = tasks.filter((task) => {
-//   return task.id !== secondId;
-// });
-// console.log(tasks);
+//take the id of the second task
+// const secondId = tasks.at(1).id;

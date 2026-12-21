@@ -66,11 +66,13 @@ function renderTasks() {
     const taskElement = document.createElement("h3");
     const para = document.createElement("p");
 
+    //element for delete button
     const delButton = document.createElement("button");
     div.appendChild(taskElement);
     div.appendChild(para);
     div.appendChild(delButton);
 
+    //element for update drop-down menu
     const select = document.createElement("select");
     const option1 = document.createElement("option");
     const option2 = document.createElement("option");
@@ -90,6 +92,7 @@ function renderTasks() {
     option2.value = "in-progress";
     option3.value = "done";
 
+    // update the user status input to the update drop-down menu
     select.value = task.status;
 
     taskElement.textContent = task.title;
@@ -103,6 +106,12 @@ function renderTasks() {
     } else {
       doneTask.appendChild(div);
     }
+
+    //eventlistener for select drop-down change
+    select.addEventListener("change", () => {
+      updateTask(task.id, select.value)
+      renderTasks();
+    })
 
     //delete task
     delButton.addEventListener("click", () => {

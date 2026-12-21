@@ -69,11 +69,15 @@ function renderTasks() {
     const div = document.createElement("div");
     const taskElement = document.createElement("h3");
     const para = document.createElement("p");
+    
+    const delButton = document.createElement("button");
     div.appendChild(taskElement);
     div.appendChild(para);
+    div.appendChild(delButton); 
 
     taskElement.textContent = task.title;
     para.textContent = task.description;
+    delButton.textContent = "Delete";
 
     if (task.status === "todo") {
       toDo.appendChild(div);
@@ -91,7 +95,7 @@ function renderTasks() {
 // });
 
 // deleting the task
-// tasks = tasks.filter((task) => {
-//   return task.id !== secondId;
-// });
-// console.log(tasks);
+tasks = tasks.filter((task) => {
+  return task.id !== secondId;
+});
+console.log(tasks);

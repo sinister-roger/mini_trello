@@ -31,7 +31,7 @@ form.addEventListener("submit", (event) => {
 });
 
 //Create and Return a task
-function createTask(inputTitle, inputDescription, inputStatus) {
+export function createTask(inputTitle, inputDescription, inputStatus) {
   const task = {
     id: crypto.randomUUID(),
     title: inputTitle,
@@ -41,10 +41,11 @@ function createTask(inputTitle, inputDescription, inputStatus) {
   return task;
 }
 
-let tasks = [];
+//Task array
+export let tasks = [];
 
 // update task
-function updateTask(taskId, newStatus) {
+export function updateTask(taskId, newStatus) {
   let findTask = tasks.find((task) => {
     return task.id === taskId;
   });
@@ -109,9 +110,9 @@ function renderTasks() {
 
     //eventlistener for select drop-down change
     select.addEventListener("change", () => {
-      updateTask(task.id, select.value)
+      updateTask(task.id, select.value);
       renderTasks();
-    })
+    });
 
     //delete task
     delButton.addEventListener("click", () => {

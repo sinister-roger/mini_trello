@@ -1,4 +1,4 @@
-import { tasks, createTask, updateTask, deleteTask } from "./task";
+import { tasks, createTask, updateTask, deleteTask } from "./task.js";
 
 const toDo = document.querySelector("#todo-list");
 const inProgress = document.querySelector("#in-progress-list");

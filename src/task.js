@@ -1,5 +1,3 @@
-
-
 //Create and Return a task
 export function createTask(inputTitle, inputDescription, inputStatus) {
   const task = {
@@ -32,5 +30,7 @@ export function deleteTask(taskId) {
   });
 }
 
-//take the id of the second task
-// const secondId = tasks.at(1).id;
+//Receives the loaded array and update tasks
+export function setTasks(loadedTasks) {
+  tasks = loadedTasks;
+}

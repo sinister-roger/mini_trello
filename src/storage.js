@@ -5,5 +5,5 @@ export function saveTasks(tasks) {
 
 //Retrieve the saved tasks and convert them back into a javaScript array
 export function loadTasks() {
-  return JSON.parse(localStorage.getItem("tasks"));
+  return JSON.parse(localStorage.getItem("tasks")) ?? [];
 }

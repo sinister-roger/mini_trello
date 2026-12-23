@@ -9,6 +9,7 @@ export function loadTasks() {
     let data = JSON.parse(localStorage.getItem("tasks")) ?? [];
     if (Array.isArray(data)) {
       const isValid = data.every((task) => {
+        if(task === null || typeof task !== "object") return false; 
         return (
           Boolean(task.id) &&
           Boolean(task.title) &&

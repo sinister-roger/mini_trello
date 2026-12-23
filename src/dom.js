@@ -1,4 +1,5 @@
 import { tasks, createTask, updateTask, deleteTask } from "./task.js";
+import { saveTasks } from "./storage.js";
 
 const toDo = document.querySelector("#todo-list");
 const inProgress = document.querySelector("#in-progress-list");
@@ -26,6 +27,7 @@ form.addEventListener("submit", (event) => {
   const value = createTask(inputTitle, inputDescription, inputStatus);
   tasks.push(value);
 
+  saveTasks(tasks); 
   renderTasks();
 
   //reset the form cab be reset with the .value

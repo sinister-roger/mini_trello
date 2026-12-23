@@ -27,7 +27,7 @@ form.addEventListener("submit", (event) => {
   const value = createTask(inputTitle, inputDescription, inputStatus);
   tasks.push(value);
 
-  saveTasks(tasks); 
+  saveTasks(tasks);
   renderTasks();
 
   //reset the form cab be reset with the .value
@@ -90,13 +90,14 @@ export function renderTasks() {
     //eventlistener for select drop-down change
     select.addEventListener("change", () => {
       updateTask(task.id, select.value);
-      saveTasks(tasks); 
+      saveTasks(tasks);
       renderTasks();
     });
 
     //delete task
     delButton.addEventListener("click", () => {
       deleteTask(task.id);
+      saveTasks(tasks);
       renderTasks();
     });
   }

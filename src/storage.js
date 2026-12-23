@@ -8,7 +8,19 @@ export function loadTasks() {
   try {
     let data = JSON.parse(localStorage.getItem("tasks")) ?? [];
     if (Array.isArray(data)) {
-      return data;
+      const isValid = data.every((task) => {
+        return (
+          Boolean(task.id) &&
+          Boolean(task.title) &&
+          typeof task.description === "string" &&
+          ["todo", "in-progress", "done"].includes(task.status)
+        );
+      });
+      if (isValid) {
+        return data;
+      } else {
+        return [];
+      }
     } else {
       return [];
     }

@@ -90,6 +90,7 @@ export function renderTasks() {
     //eventlistener for select drop-down change
     select.addEventListener("change", () => {
       updateTask(task.id, select.value);
+      saveTasks(tasks); 
       renderTasks();
     });
 

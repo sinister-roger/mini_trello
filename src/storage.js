@@ -6,7 +6,12 @@ export function saveTasks(tasks) {
 //Retrieve the saved tasks and convert them back into a javaScript array
 export function loadTasks() {
   try {
-    return JSON.parse(localStorage.getItem("tasks")) ?? [];
+    let data = JSON.parse(localStorage.getItem("tasks")) ?? [];
+    if (Array.isArray(data)) {
+      return data;
+    } else {
+      return [];
+    }
   } catch (error) {
     console.error("Could not load saved tasks:", error);
     return [];

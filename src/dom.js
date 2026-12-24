@@ -5,6 +5,10 @@ const toDo = document.querySelector("#todo-list");
 const inProgress = document.querySelector("#in-progress-list");
 const doneTask = document.querySelector("#done-list");
 
+//element for edit-modal form
+const modal = document.querySelector("#edit-modal");
+const cancel = document.querySelector(".cancel");
+
 // selecting the form inputs
 const form = document.querySelector("form");
 const taskTitle = document.querySelector("#task-title");
@@ -104,12 +108,10 @@ export function renderTasks() {
       renderTasks();
     });
 
-
-    //eventlistener for edit button
+    //eventlistener for edit button (modal-form)
     editButton.addEventListener("click", () => {
-      const modal = document.querySelector("#edit-modal")
-      modal.style.display = "block"; 
-    })
+      modal.style.display = "block";
+    });
 
     //eventListener for delete  button
     delButton.addEventListener("click", () => {
@@ -119,3 +121,9 @@ export function renderTasks() {
     });
   }
 }
+
+//eventListener for cancel button (modal-form)
+cancel.addEventListener("click", () => {
+  console.log("canceled");
+  modal.style.display = "none";
+});

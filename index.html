@@ -9,7 +9,7 @@
   </head>
   <body>
     <h1>Mini Trello</h1>
-    <form id="form" name="form">
+    <form id="main-form" name="form">
       <div>
         <label for="task-title">Task:</label>
         <input
@@ -55,22 +55,22 @@
       <div id="done-list"></div>
     </section>
 
-    <div id="edit-model">
-      <form>
+    <div id="edit-modal">
+      <form id="modal-form">
         <div>
-          <label for="model-title">Edit Task :</label>
+          <label for="modal-title">Edit Task :</label>
           <input
             type="text"
-            id="model-title"
-            name="model-title"
+            id="modal-title"
+            name="modal-title"
             placeholder="Enter the Task"
           />
         </div>
         <div>
-          <label for="model-textarea">Edit Description</label>
+          <label for="modal-textarea">Edit Description</label>
           <textarea
-            id="model-textarea"
-            name="model-textarea"
+            id="modal-textarea"
+            name="modal-textarea"
             rows="5"
             cols="40"
             placeholder="Edit Description"
@@ -78,7 +78,7 @@
         </div>
         <div>
           <button type="submit">Save</button>
-          <button type="button">Cancel</button>
+          <button class="cancel" type="button">Cancel</button>
         </div>
       </form>
     </div>

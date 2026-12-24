@@ -5,17 +5,18 @@ const toDo = document.querySelector("#todo-list");
 const inProgress = document.querySelector("#in-progress-list");
 const doneTask = document.querySelector("#done-list");
 
-//element for edit-modal form
-const modal = document.querySelector("#edit-modal");
-const modalTitle = document.querySelector("#modal-title");
-const modalTextarea = document.querySelector("#modal-textarea");
-const cancel = document.querySelector(".cancel");
-
 // selecting the form inputs
-const form = document.querySelector("form");
+const form = document.querySelector("#main-form");
 const taskTitle = document.querySelector("#task-title");
 const taskDescription = document.querySelector("#description");
 const taskStatus = document.querySelector("#task-status");
+
+//element for edit-modal form
+const modal = document.querySelector("#edit-modal");
+const modalForm = document.querySelector("#modal-form");
+const modalTitle = document.querySelector("#modal-title");
+const modalTextarea = document.querySelector("#modal-textarea");
+const cancel = document.querySelector(".cancel");
 
 //Eventlistener for form
 form.addEventListener("submit", (event) => {

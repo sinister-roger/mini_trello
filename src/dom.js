@@ -7,8 +7,8 @@ const doneTask = document.querySelector("#done-list");
 
 //element for edit-modal form
 const modal = document.querySelector("#edit-modal");
-const modalTitle = document.querySelector("#modal-title")
-const modalTextarea = document.querySelector("#modal-textarea")
+const modalTitle = document.querySelector("#modal-title");
+const modalTextarea = document.querySelector("#modal-textarea");
 const cancel = document.querySelector(".cancel");
 
 // selecting the form inputs
@@ -39,6 +39,9 @@ form.addEventListener("submit", (event) => {
   //reset the form cab be reset with the .value
   form.reset();
 });
+
+// store id for saving modal-pop up form
+let storedId;
 
 //show task to webpage
 export function renderTasks() {
@@ -114,9 +117,8 @@ export function renderTasks() {
     editButton.addEventListener("click", () => {
       modal.style.display = "block";
       modalTitle.value = task.title;
-      modalTextarea.value = task.description; 
-
-      
+      modalTextarea.value = task.description;
+      storedId = task.id;
     });
 
     //eventListener for delete  button

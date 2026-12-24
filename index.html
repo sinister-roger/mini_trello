@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <script src="src/task.js" type="module"></script>
+    <script src="src/index.js" type="module"></script>
     <title>Mini trello</title>
   </head>
   <body>
@@ -54,5 +54,33 @@
       <h2>Done Tasks</h2>
       <div id="done-list"></div>
     </section>
+
+    <div id="edit-model">
+      <form>
+        <div>
+          <label for="model-title">Edit Task :</label>
+          <input
+            type="text"
+            id="model-title"
+            name="model-title"
+            placeholder="Enter the Task"
+          />
+        </div>
+        <div>
+          <label for="model-textarea">Edit Description</label>
+          <textarea
+            id="model-textarea"
+            name="model-textarea"
+            rows="5"
+            cols="40"
+            placeholder="Edit Description"
+          ></textarea>
+        </div>
+        <div>
+          <button type="submit">Save</button>
+          <button type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
   </body>
 </html>

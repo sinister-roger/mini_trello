@@ -1,4 +1,4 @@
-import { tasks, createTask, updateTask, deleteTask } from "./task.js";
+import { tasks, createTask, updateTask, deleteTask, editTask } from "./task.js";
 import { saveTasks } from "./storage.js";
 
 const toDo = document.querySelector("#todo-list");
@@ -135,4 +135,25 @@ export function renderTasks() {
 cancel.addEventListener("click", () => {
   console.log("canceled");
   modal.style.display = "none";
+});
+
+
+//eventlistener for modal form for save button 
+modalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  let editTitle;
+  let editDescription;
+
+  editTitle = modalTitle.value;
+  editDescription = modalTextarea.value;
+
+  //stopping user to put empty value
+  if (editTitle.trim() === "") return;
+
+  editTask(storedId, editTitle, editDescription);
+  saveTasks(tasks);
+  renderTasks();
+  modalForm.reset(); 
+  modal.style.display ="none"; 
+
 });

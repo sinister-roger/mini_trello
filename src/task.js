@@ -23,6 +23,18 @@ export function updateTask(taskId, newStatus) {
   findTask.status = newStatus;
 }
 
+//Edit task
+export function editTask(taskId, newTitle, newDescription) {
+  let findTask = tasks.find((task) => {
+    return task.id === taskId; 
+  })
+  if (findTask === undefined) {
+    return; 
+  }
+  findTask.title = newTitle ; 
+  findTask.description = newDescription; 
+}
+
 //Delete task
 export function deleteTask(taskId) {
   tasks = tasks.filter((task) => {

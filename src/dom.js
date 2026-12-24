@@ -107,7 +107,8 @@ export function renderTasks() {
 
     //eventlistener for edit button
     editButton.addEventListener("click", () => {
-      console.log(task.id); 
+      const modal = document.querySelector("#edit-modal")
+      modal.style.display = "block"; 
     })
 
     //eventListener for delete  button

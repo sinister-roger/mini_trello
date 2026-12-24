@@ -36,21 +36,19 @@ form.addEventListener("submit", (event) => {
 
 //show task to webpage
 export function renderTasks() {
+  //reset the todo, inprogress and done lists
   toDo.textContent = "";
   inProgress.textContent = "";
   doneTask.textContent = "";
 
   for (let task of tasks) {
-    //create elements for to-do
+    //create elements for task heading and description
     const div = document.createElement("div");
     const taskElement = document.createElement("h3");
     const para = document.createElement("p");
 
     //element for delete button
     const delButton = document.createElement("button");
-    div.appendChild(taskElement);
-    div.appendChild(para);
-    div.appendChild(delButton);
 
     //element for update drop-down menu
     const select = document.createElement("select");
@@ -58,16 +56,31 @@ export function renderTasks() {
     const option2 = document.createElement("option");
     const option3 = document.createElement("option");
 
+    //element for edit button
+    const editButton = document.createElement("button");
+
+    //append element according to UI
+    div.appendChild(taskElement);
+    div.appendChild(para);
+    div.appendChild(select);
     select.appendChild(option1);
     select.appendChild(option2);
     select.appendChild(option3);
 
-    div.appendChild(select);
+    div.appendChild(editButton);
+    div.appendChild(delButton);
+
+    // give element names
+    taskElement.textContent = task.title;
+    para.textContent = task.description;
+    editButton.textContent = "Edit";
+    delButton.textContent = "Delete";
 
     option1.textContent = "todo";
     option2.textContent = "in-progress";
     option3.textContent = "done";
 
+    //giving value
     option1.value = "todo";
     option2.value = "in-progress";
     option3.value = "done";
@@ -75,10 +88,7 @@ export function renderTasks() {
     // update the user status input to the update drop-down menu
     select.value = task.status;
 
-    taskElement.textContent = task.title;
-    para.textContent = task.description;
-    delButton.textContent = "Delete";
-
+    //append value according to the task's status
     if (task.status === "todo") {
       toDo.appendChild(div);
     } else if (task.status === "in-progress") {

@@ -104,7 +104,13 @@ export function renderTasks() {
       renderTasks();
     });
 
-    //delete task
+
+    //eventlistener for edit button
+    editButton.addEventListener("click", () => {
+      console.log(task.id); 
+    })
+
+    //eventListener for delete  button
     delButton.addEventListener("click", () => {
       deleteTask(task.id);
       saveTasks(tasks);

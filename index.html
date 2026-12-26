@@ -56,32 +56,34 @@
       </section>
     </div>
 
-    <div id="edit-modal">
-      <form id="modal-form">
-        <div>
-          <label for="modal-title">Edit Task :</label>
-          <input
-            type="text"
-            id="modal-title"
-            name="modal-title"
-            placeholder="Enter the Task"
-          />
-        </div>
-        <div>
-          <label for="modal-textarea">Edit Description</label>
-          <textarea
-            id="modal-textarea"
-            name="modal-textarea"
-            rows="5"
-            cols="40"
-            placeholder="Edit Description"
-          ></textarea>
-        </div>
-        <div>
-          <button type="submit">Save</button>
-          <button class="cancel" type="button">Cancel</button>
-        </div>
-      </form>
+    <div id="modal-overlay">
+      <div id="edit-modal">
+        <form id="modal-form">
+          <div>
+            <label for="modal-title">Edit Task :</label>
+            <input
+              type="text"
+              id="modal-title"
+              name="modal-title"
+              placeholder="Enter the Task"
+            />
+          </div>
+          <div>
+            <label for="modal-textarea">Edit Description</label>
+            <textarea
+              id="modal-textarea"
+              name="modal-textarea"
+              rows="5"
+              cols="40"
+              placeholder="Edit Description"
+            ></textarea>
+          </div>
+          <div>
+            <button type="submit">Save</button>
+            <button class="cancel" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
     </div>
   </body>
 </html>

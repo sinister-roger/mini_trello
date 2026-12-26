@@ -12,7 +12,7 @@ const taskDescription = document.querySelector("#description");
 const taskStatus = document.querySelector("#task-status");
 
 //element for edit-modal form
-const modal = document.querySelector("#edit-modal");
+const modalOverlay = document.querySelector("#modal-overlay");
 const modalForm = document.querySelector("#modal-form");
 const modalTitle = document.querySelector("#modal-title");
 const modalTextarea = document.querySelector("#modal-textarea");
@@ -56,15 +56,14 @@ export function renderTasks() {
     const div = document.createElement("div");
     const taskElement = document.createElement("h3");
     const para = document.createElement("p");
-    
-    // add class for div 
-    div.classList.add("taskCard")
 
+    // add class for div
+    div.classList.add("taskCard");
 
     //element for delete button
     const delButton = document.createElement("button");
     //add class for delbutton
-    delButton.classList.add("delButton"); 
+    delButton.classList.add("delButton");
 
     //element for update drop-down menu
     const select = document.createElement("select");
@@ -75,8 +74,7 @@ export function renderTasks() {
     //element for edit button
     const editButton = document.createElement("button");
     //add class for edit button
-    editButton.classList.add("editButton"); 
-
+    editButton.classList.add("editButton");
 
     //append element according to UI
     div.appendChild(taskElement);
@@ -125,7 +123,7 @@ export function renderTasks() {
 
     //eventlistener for edit button (modal-form)
     editButton.addEventListener("click", () => {
-      modal.style.display = "block";
+      modalOverlay.style.display = "block";
       modalTitle.value = task.title;
       modalTextarea.value = task.description;
       storedId = task.id;
@@ -143,11 +141,10 @@ export function renderTasks() {
 //eventListener for cancel button (modal-form)
 cancel.addEventListener("click", () => {
   console.log("canceled");
-  modal.style.display = "none";
+  modalOverlay.style.display = "none";
 });
 
-
-//eventlistener for modal form for save button 
+//eventlistener for modal form for save button
 modalForm.addEventListener("submit", (event) => {
   event.preventDefault();
   let editTitle;
@@ -162,7 +159,6 @@ modalForm.addEventListener("submit", (event) => {
   editTask(storedId, editTitle, editDescription);
   saveTasks(tasks);
   renderTasks();
-  modalForm.reset(); 
-  modal.style.display ="none"; 
-
+  modalForm.reset();
+  modalOverlay.style.display = "none";
 });

@@ -28,7 +28,7 @@
           cols="40"
           placeholder="Describe your task..."
         ></textarea>
-      </div >
+      </div>
       <div class="form-column">
         <label for="task-status">Status</label>
         <select id="task-status" name="task-status">
@@ -39,7 +39,7 @@
         <input type="submit" />
       </div>
     </form>
-    
+
     <div class="task-listparent">
       <section>
         <h2>To Do</h2>
@@ -60,7 +60,7 @@
     <div id="modal-overlay">
       <div id="edit-modal">
         <form id="modal-form">
-          <div>
+          <div class="form-column">
             <label for="modal-title">Edit Task :</label>
             <input
               type="text"
@@ -69,7 +69,7 @@
               placeholder="Enter the Task"
             />
           </div>
-          <div>
+          <div class="form-column">
             <label for="modal-textarea">Edit Description</label>
             <textarea
               id="modal-textarea"
@@ -79,7 +79,7 @@
               placeholder="Edit Description"
             ></textarea>
           </div>
-          <div>
+          <div class="form-column" id="button">
             <button type="submit">Save</button>
             <button class="cancel" type="button">Cancel</button>
           </div>

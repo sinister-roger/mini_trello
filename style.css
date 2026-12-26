@@ -75,19 +75,6 @@ h2 {
   background-color: rgb(181, 244, 181);
 }
 
-#edit-modal {
-  background-color: orange;
-  padding: 20px;
-  border: 1px solid black;
-  border-radius: 8px;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-
-
 #modal-overlay {
   background-color: rgba(37, 33, 37, 0.7);
   position: fixed;
@@ -99,23 +86,45 @@ h2 {
   z-index: 1;
 }
 
-#main-form {
+#main-form,
+#edit-modal {
   background-color: rgb(255, 215, 140);
   padding: 20px;
   border: 1px solid black;
   border-radius: 8px;
+  box-shadow: 2px 2px 8px black;
+}
+
+#main-form {
   max-width: 800px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: start;
   gap: 20px;
-  margin: 0 auto;
-  box-shadow: 2px 2px 8px black;
 }
 
+#edit-modal {
+  max-width: 600px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#modal-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 20px;
+}
 #main-form label {
   font-size: 1.5rem;
+}
+.form-column label {
+  font-size: 1.2rem;
 }
 
 #task-title,
@@ -138,7 +147,8 @@ h2 {
   align-items: start;
 }
 
-.form-column input {
+.form-column input,
+.form-column button {
   padding: 8px 12px;
   width: 175px;
   border: 1px solid black;
@@ -147,4 +157,11 @@ h2 {
   font-size: 1rem;
   font-weight: 400;
   margin-top: 10px;
+}
+
+#button {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin: 0 auto;
 }

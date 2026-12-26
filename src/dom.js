@@ -56,6 +56,9 @@ export function renderTasks() {
     const div = document.createElement("div");
     const taskElement = document.createElement("h3");
     const para = document.createElement("p");
+    
+    // add class for div 
+    div.classList.add("taskCard")
 
     //element for delete button
     const delButton = document.createElement("button");

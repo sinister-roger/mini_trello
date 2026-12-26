@@ -4,8 +4,27 @@ h1 {
 
 h2 {
     color: hotpink;
+    text-align: center;
 }
 
 #edit-modal {
     display:none; 
+}
+
+.task-listparent {
+    display: flex;
+    gap: 30px;
+}
+
+#todo-list, #in-progress-list, #done-list {
+    background-color: rgb(255, 239, 219);
+    padding: 18px;
+    border-radius:8px; 
+    min-height: 150px;
+    border: 2px solid black;
+    box-shadow: 1px 1px 9px black; 
+}
+
+.task-listparent > section {
+    flex: 1; 
 }

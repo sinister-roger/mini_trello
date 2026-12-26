@@ -71,3 +71,15 @@ h2 {
 .editButton {
     background-color: rgb(181, 244, 181); 
 }
+
+#edit-modal {
+    background-color: orange;
+    padding:20px;
+    border: 1px solid black;
+    border-radius: 8px; 
+    position: fixed; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}

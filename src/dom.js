@@ -60,8 +60,11 @@ export function renderTasks() {
     // add class for div 
     div.classList.add("taskCard")
 
+
     //element for delete button
     const delButton = document.createElement("button");
+    //add class for delbutton
+    delButton.classList.add("delButton"); 
 
     //element for update drop-down menu
     const select = document.createElement("select");
@@ -71,6 +74,9 @@ export function renderTasks() {
 
     //element for edit button
     const editButton = document.createElement("button");
+    //add class for edit button
+    editButton.classList.add("editButton"); 
+
 
     //append element according to UI
     div.appendChild(taskElement);

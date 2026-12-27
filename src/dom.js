@@ -44,6 +44,9 @@ form.addEventListener("submit", (event) => {
 // store id for saving modal-pop up form
 let storedId;
 
+// store focused element for keyboard focus
+let storedElement;
+
 //show task to webpage
 export function renderTasks() {
   //reset the todo, inprogress and done lists
@@ -73,6 +76,10 @@ export function renderTasks() {
 
     //element for edit button
     const editButton = document.createElement("button");
+
+    //add data attributes: give data-task-id attribute to editButton
+    editButton.dataset.taskId = task.id;
+
     //add class for edit button
     editButton.classList.add("editButton");
 
@@ -127,6 +134,8 @@ export function renderTasks() {
       modalTitle.value = task.title;
       modalTextarea.value = task.description;
       storedId = task.id;
+      storedElement = document.activeElement;
+      // console.log(storedElement);
     });
 
     //eventListener for delete  button
@@ -141,6 +150,8 @@ export function renderTasks() {
 //eventListener for cancel button (modal-form)
 cancel.addEventListener("click", () => {
   modalOverlay.style.display = "none";
+  // focus on keyboard active button after cancel
+  storedElement.focus();
 });
 
 //eventlistener for modal form for save button
@@ -158,21 +169,34 @@ modalForm.addEventListener("submit", (event) => {
   editTask(storedId, editTitle, editDescription);
   saveTasks(tasks);
   renderTasks();
-  modalForm.reset();
   modalOverlay.style.display = "none";
+
+  // find the new edit button using button data attribute.
+  const buttonElement = document.querySelector(`[data-task-id="${storedId}"]`);
+
+  // console.log(buttonElement);
+  buttonElement.focus();
+
+  modalForm.reset();
 });
 
+//eventListener: background overlay disappear when click on it
 modalOverlay.addEventListener("click", (event) => {
   if (event.target === event.currentTarget) {
     modalOverlay.style.display = "none";
+    // focus on keyboard active button after cancel
+    storedElement.focus();
   }
 });
 
+// eventlistener: background overlay disappear when click esc
 document.addEventListener("keydown", (event) => {
   if (
     getComputedStyle(modalOverlay).display === "block" &&
     event.key === "Escape"
   ) {
     modalOverlay.style.display = "none";
+    // focus on keyboard active button after cancel
+    storedElement.focus();
   }
 });

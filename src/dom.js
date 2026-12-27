@@ -167,3 +167,12 @@ modalOverlay.addEventListener("click", (event) => {
     modalOverlay.style.display = "none";
   }
 });
+
+document.addEventListener("keydown", (event) => {
+  if (
+    getComputedStyle(modalOverlay).display === "block" &&
+    event.key === "Escape"
+  ) {
+    modalOverlay.style.display = "none";
+  }
+});

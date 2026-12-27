@@ -79,7 +79,7 @@ h2 {
 }
 
 .delButton:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
 }
 
 .editButton {
@@ -93,7 +93,7 @@ h2 {
 }
 
 .editButton:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
 }
 
 .taskCard select:hover,
@@ -213,7 +213,7 @@ h2 {
 }
 
 #button :first-child:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
 }
 
 #button :last-child:hover,
@@ -223,5 +223,5 @@ h2 {
 }
 
 #button :last-child:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
 }

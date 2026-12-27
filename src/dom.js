@@ -140,7 +140,6 @@ export function renderTasks() {
 
 //eventListener for cancel button (modal-form)
 cancel.addEventListener("click", () => {
-  console.log("canceled");
   modalOverlay.style.display = "none";
 });
 
@@ -161,4 +160,10 @@ modalForm.addEventListener("submit", (event) => {
   renderTasks();
   modalForm.reset();
   modalOverlay.style.display = "none";
+});
+
+modalOverlay.addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) {
+    modalOverlay.style.display = "none";
+  }
 });

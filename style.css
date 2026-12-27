@@ -65,14 +65,31 @@ h2 {
   cursor: pointer;
   font-size: 1rem;
   font-weight: 400;
+  transition: all 0.2s ease;
 }
 
 .delButton {
   background-color: rgb(255, 161, 161);
 }
 
+.delButton:hover, .delButton:focus-visible {
+  transform: scale(1.1);
+  background-color: rgb(252, 106, 106);
+}
+
+
+
 .editButton {
   background-color: rgb(181, 244, 181);
+}
+
+.editButton:hover, .editButton:focus-visible {
+  transform: scale(1.1);
+  background-color: rgb(86, 255, 86);
+}
+
+.taskCard select:hover, .taskCard select:focus-visible {
+  transform: scale(1.1);
 }
 
 #modal-overlay {
@@ -106,25 +123,25 @@ h2 {
 }
 
 #edit-modal {
-  max-width: 600px;
+  max-width: 800px;
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%); 
 }
 
 #modal-form {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: start;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 20px;
 }
 #main-form label {
   font-size: 1.5rem;
 }
 .form-column label {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
 }
 
 #task-title,
@@ -147,21 +164,45 @@ h2 {
   align-items: start;
 }
 
-.form-column input,
 .form-column button {
   padding: 8px 12px;
-  width: 175px;
   border: 1px solid black;
+  width: 250px;
+  height: 50px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-weight: 400;
   margin-top: 10px;
+}
+
+.form-column input, .form-column textarea {
+  width: 800px;
+  font-size: 1.4rem;
+}
+
+.form-column input {
+  height: 100px;
+}
+
+.form-column textarea {
+  height: 300px
 }
 
 #button {
   display: flex;
   flex-direction: row;
-  gap: 10px;
+  gap: 30px;
   margin: 0 auto;
+}
+
+#button :first-child:hover, #button :first-child:focus-visible {
+  transform: scale(1.05);
+  background-color:rgb(139, 255, 139); 
+}
+
+#button :last-child:hover, #button :last-child:focus-visible {
+  transform: scale(1.05);
+  background-color:rgb(255, 143, 139); 
+  
 }

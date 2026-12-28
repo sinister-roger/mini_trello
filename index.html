@@ -8,55 +8,56 @@
     <title>Mini trello</title>
   </head>
   <body>
-    <h1>Mini Trello</h1>
-    <form id="main-form" name="form">
-      <div class="form-column">
-        <label for="task-title">Task:</label>
-        <input
-          type="text"
-          id="task-title"
-          name="task-title"
-          placeholder="Enter the task"
-        />
+    <main>
+      <h1>Mini Trello</h1>
+      <form id="main-form" name="form">
+        <div class="form-column">
+          <label for="task-title">Task:</label>
+          <input
+            type="text"
+            id="task-title"
+            name="task-title"
+            placeholder="Enter the task"
+          />
+        </div>
+        <div class="form-column">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+            cols="40"
+            placeholder="Describe your task..."
+          ></textarea>
+        </div>
+        <div class="form-column">
+          <label for="task-status">Status</label>
+          <select id="task-status" name="task-status">
+            <option>todo</option>
+            <option>in-progress</option>
+            <option>done</option>
+          </select>
+          <input type="submit" />
+        </div>
+      </form>
+
+      <div class="task-listparent">
+        <section>
+          <h2>To Do</h2>
+          <div id="todo-list"></div>
+        </section>
+
+        <section>
+          <h2>In Progress</h2>
+          <div id="in-progress-list"></div>
+        </section>
+
+        <section>
+          <h2>Done Tasks</h2>
+          <div id="done-list"></div>
+        </section>
       </div>
-      <div class="form-column">
-        <label for="description">Description</label>
-        <textarea
-          id="description"
-          name="description"
-          rows="5"
-          cols="40"
-          placeholder="Describe your task..."
-        ></textarea>
-      </div>
-      <div class="form-column">
-        <label for="task-status">Status</label>
-        <select id="task-status" name="task-status">
-          <option>todo</option>
-          <option>in-progress</option>
-          <option>done</option>
-        </select>
-        <input type="submit" />
-      </div>
-    </form>
-
-    <div class="task-listparent">
-      <section>
-        <h2>To Do</h2>
-        <div id="todo-list"></div>
-      </section>
-
-      <section>
-        <h2>In Progress</h2>
-        <div id="in-progress-list"></div>
-      </section>
-
-      <section>
-        <h2>Done Tasks</h2>
-        <div id="done-list"></div>
-      </section>
-    </div>
-
+    </main>
     <div id="modal-overlay">
       <div
         id="edit-modal"

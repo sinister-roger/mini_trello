@@ -6,6 +6,7 @@ const inProgress = document.querySelector("#in-progress-list");
 const doneTask = document.querySelector("#done-list");
 
 // selecting the form inputs
+const mainContent = document.querySelector("main");
 const form = document.querySelector("#main-form");
 const taskTitle = document.querySelector("#task-title");
 const taskDescription = document.querySelector("#description");
@@ -135,6 +136,7 @@ export function renderTasks() {
       modalTextarea.value = task.description;
       storedId = task.id;
       storedElement = document.activeElement;
+      mainContent.inert = true;
       modalTitle.focus();
       // console.log(storedElement);
     });
@@ -152,6 +154,7 @@ export function renderTasks() {
 cancel.addEventListener("click", () => {
   modalOverlay.style.display = "none";
   // focus on keyboard active button after cancel
+  mainContent.inert = false;
   storedElement.focus();
 });
 
@@ -160,18 +163,19 @@ modalForm.addEventListener("submit", (event) => {
   event.preventDefault();
   let editTitle;
   let editDescription;
-
+  
   editTitle = modalTitle.value;
   editDescription = modalTextarea.value;
-
+  
   //stopping user to put empty value
   if (editTitle.trim() === "") return;
-
+  
   editTask(storedId, editTitle, editDescription);
   saveTasks(tasks);
   renderTasks();
+  mainContent.inert = false;
   modalOverlay.style.display = "none";
-
+  
   // find the new edit button using button data attribute.
   const buttonElement = document.querySelector(`[data-task-id="${storedId}"]`);
 
@@ -186,6 +190,7 @@ modalOverlay.addEventListener("click", (event) => {
   if (event.target === event.currentTarget) {
     modalOverlay.style.display = "none";
     // focus on keyboard active button after cancel
+    mainContent.inert = false;
     storedElement.focus();
   }
 });
@@ -198,6 +203,7 @@ document.addEventListener("keydown", (event) => {
   ) {
     modalOverlay.style.display = "none";
     // focus on keyboard active button after cancel
+    mainContent.inert = false;
     storedElement.focus();
   }
 });

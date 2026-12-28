@@ -204,14 +204,17 @@ document.addEventListener("keydown", (event) => {
 
 //eventListener: when press tab it should revolve around in the modal form
 modalForm.addEventListener("keydown", (event) => {
+  const focusableElements = modalForm.querySelectorAll(
+    "input:not([disabled]), textarea:not([disabled]), button:not([disabled])",
+  );
   if (event.key === "Tab") {
     if (event.shiftKey && document.activeElement === modalTitle) {
       event.preventDefault();
-      cancel.focus();
+      focusableElements[focusableElements.length - 1].focus();
     } else {
       if (document.activeElement === cancel) {
         event.preventDefault();
-        modalTitle.focus();
+        focusableElements[0].focus();
       }
     }
   }

@@ -135,6 +135,7 @@ export function renderTasks() {
       modalTextarea.value = task.description;
       storedId = task.id;
       storedElement = document.activeElement;
+      modalTitle.focus();
       // console.log(storedElement);
     });
 

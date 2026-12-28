@@ -193,9 +193,15 @@ h2 {
   margin-top: 10px;
 }
 
-.form-column input,
+#modal-form input {
+  width: 800px;
+  height: 60px;
+  font-size: 1.3rem;
+}
+
 .form-column textarea {
   width: 800px;
+  height: 300px;
   font-size: 1.4rem;
 }
 

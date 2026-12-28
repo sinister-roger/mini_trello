@@ -58,7 +58,13 @@
     </div>
 
     <div id="modal-overlay">
-      <div id="edit-modal">
+      <div
+        id="edit-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-modal-heading"
+      >
+        <h2 id="edit-modal-heading">Edit Task</h2>
         <form id="modal-form">
           <div class="form-column">
             <label for="modal-title">Edit Task :</label>

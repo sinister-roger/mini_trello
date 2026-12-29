@@ -64,6 +64,9 @@ export function renderTasks() {
     // add class for div
     div.classList.add("taskCard");
 
+    //add attribute for div
+    div.setAttribute("draggable", "true");
+
     //element for delete button
     const delButton = document.createElement("button");
     //add class for delbutton
@@ -147,8 +150,30 @@ export function renderTasks() {
       saveTasks(tasks);
       renderTasks();
     });
+
+    //eventListener: dragstart event on taskcard; when dropping start
+    div.addEventListener("dragstart", function (event) {
+      console.log("on");
+      event.dataTransfer.setData("text/plain", task.id);
+    });
   }
 }
+
+//eventListener: dragover event on todo element or list: allow dropping
+toDo.addEventListener("dragover", function (event) {
+  event.preventDefault();
+  // console.log("dragging works on console");
+});
+
+//eventListener: drop event on todo: when item is dropped
+toDo.addEventListener("drop", function (event) {
+  event.preventDefault();
+  const id = event.dataTransfer.getData("text/plain");
+  console.log(id);
+  updateTask(id, "todo");
+  saveTasks(tasks);
+  renderTasks();
+});
 
 //eventListener for cancel button (modal-form)
 cancel.addEventListener("click", () => {
@@ -163,19 +188,19 @@ modalForm.addEventListener("submit", (event) => {
   event.preventDefault();
   let editTitle;
   let editDescription;
-  
+
   editTitle = modalTitle.value;
   editDescription = modalTextarea.value;
-  
+
   //stopping user to put empty value
   if (editTitle.trim() === "") return;
-  
+
   editTask(storedId, editTitle, editDescription);
   saveTasks(tasks);
   renderTasks();
   mainContent.inert = false;
   modalOverlay.style.display = "none";
-  
+
   // find the new edit button using button data attribute.
   const buttonElement = document.querySelector(`[data-task-id="${storedId}"]`);
 

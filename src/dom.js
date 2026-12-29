@@ -159,53 +159,35 @@ export function renderTasks() {
   }
 }
 
-//eventListener: dragover event on todo element or list: allow dropping
-toDo.addEventListener("dragover", function (event) {
-  event.preventDefault();
-  // console.log("dragging works on console");
-});
+// function for dragover elements
+function dover(element) {
+  //eventListener: dragover event on todo element or list: allow dropping
+  element.addEventListener("dragover", function (event) {
+    event.preventDefault();
+    // console.log("dragging works on console");
+  });
+}
 
-//eventListener: dragover event on inprogress element or list: allow dropping
-inProgress.addEventListener("dragover", function (event) {
-  event.preventDefault();
-  // console.log("dragging works on console");
-});
+dover(toDo);
+dover(inProgress);
+dover(doneTask);
 
-//eventListener: dragover event on done element or list: allow dropping
-doneTask.addEventListener("dragover", function (event) {
-  event.preventDefault();
-  // console.log("dragging works on console");
-});
+//function of drop element
+function ddrop(element, status) {
+  //eventListener: drop event on todo: when item is dropped
+  element.addEventListener("drop", function (event) {
+    event.preventDefault();
+    const id = event.dataTransfer.getData("text/plain");
+    if ( id === "") return; 
+    updateTask(id, status);
+    saveTasks(tasks);
+    renderTasks();
+  });
+}
 
-//eventListener: drop event on todo: when item is dropped
-toDo.addEventListener("drop", function (event) {
-  event.preventDefault();
-  const id = event.dataTransfer.getData("text/plain");
-  // console.log(id);
-  updateTask(id, "todo");
-  saveTasks(tasks);
-  renderTasks();
-});
-
-//eventListener: drop event on inProgress: when item is dropped
-inProgress.addEventListener("drop", function (event) {
-  event.preventDefault();
-  const id = event.dataTransfer.getData("text/plain");
-  // console.log(id);
-  updateTask(id, "in-progress");
-  saveTasks(tasks);
-  renderTasks();
-});
-
-//eventListener: drop event on doneTask: when item is dropped
-doneTask.addEventListener("drop", function (event) {
-  event.preventDefault();
-  const id = event.dataTransfer.getData("text/plain");
-  // console.log(id);
-  updateTask(id, "done");
-  saveTasks(tasks);
-  renderTasks();
-});
+ddrop(toDo, "todo");
+ddrop(inProgress, "in-progress");
+ddrop(doneTask, "done");
 
 //eventListener for cancel button (modal-form)
 cancel.addEventListener("click", () => {

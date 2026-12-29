@@ -153,7 +153,7 @@ export function renderTasks() {
 
     //eventListener: dragstart event on taskcard; when dropping start
     div.addEventListener("dragstart", function (event) {
-      console.log("on");
+      // console.log("on");
       event.dataTransfer.setData("text/plain", task.id);
     });
   }
@@ -165,12 +165,44 @@ toDo.addEventListener("dragover", function (event) {
   // console.log("dragging works on console");
 });
 
+//eventListener: dragover event on inprogress element or list: allow dropping
+inProgress.addEventListener("dragover", function (event) {
+  event.preventDefault();
+  // console.log("dragging works on console");
+});
+
+//eventListener: dragover event on done element or list: allow dropping
+doneTask.addEventListener("dragover", function (event) {
+  event.preventDefault();
+  // console.log("dragging works on console");
+});
+
 //eventListener: drop event on todo: when item is dropped
 toDo.addEventListener("drop", function (event) {
   event.preventDefault();
   const id = event.dataTransfer.getData("text/plain");
-  console.log(id);
+  // console.log(id);
   updateTask(id, "todo");
+  saveTasks(tasks);
+  renderTasks();
+});
+
+//eventListener: drop event on inProgress: when item is dropped
+inProgress.addEventListener("drop", function (event) {
+  event.preventDefault();
+  const id = event.dataTransfer.getData("text/plain");
+  // console.log(id);
+  updateTask(id, "in-progress");
+  saveTasks(tasks);
+  renderTasks();
+});
+
+//eventListener: drop event on doneTask: when item is dropped
+doneTask.addEventListener("drop", function (event) {
+  event.preventDefault();
+  const id = event.dataTransfer.getData("text/plain");
+  // console.log(id);
+  updateTask(id, "done");
   saveTasks(tasks);
   renderTasks();
 });

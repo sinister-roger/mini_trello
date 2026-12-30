@@ -166,6 +166,18 @@ function dover(element) {
     event.preventDefault();
     // console.log("dragging works on console");
   });
+
+  //eventlistener: dragenter
+  element.addEventListener("dragenter", function (event) {
+    console.log("element");
+    element.classList.add("highlight");
+  });
+
+  //eventlistener: dragleave
+  element.addEventListener("dragleave", function (event) {
+    console.log("element");
+    element.classList.remove("highlight");
+  });
 }
 
 dover(toDo);
@@ -178,7 +190,7 @@ function ddrop(element, status) {
   element.addEventListener("drop", function (event) {
     event.preventDefault();
     const id = event.dataTransfer.getData("text/plain");
-    if ( id === "") return; 
+    if (id === "") return;
     updateTask(id, status);
     saveTasks(tasks);
     renderTasks();

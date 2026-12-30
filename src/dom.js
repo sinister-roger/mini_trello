@@ -155,9 +155,18 @@ export function renderTasks() {
     div.addEventListener("dragstart", function (event) {
       // console.log("on");
       event.dataTransfer.setData("text/plain", task.id);
+      div.classList.add("cardHighlight");
     });
+
+    //eventListener: dragend even on taskcard: occurs when event ends
+    div.addEventListener("dragend", function(event){
+      // console.log("it's dragend"); 
+      div.classList.remove("cardHighlight");
+    })
   }
 }
+
+
 
 // function for dragover elements
 function dover(element) {
@@ -169,13 +178,13 @@ function dover(element) {
 
   //eventlistener: dragenter
   element.addEventListener("dragenter", function (event) {
-    console.log("entered:", element.id );
+    // console.log("entered:", element.id );
     element.classList.add("highlight");
   });
 
   //eventlistener: dragleave
   element.addEventListener("dragleave", function (event) {
-    console.log("element");
+    // console.log("element");
     if (!element.contains(event.relatedTarget)) {
       element.classList.remove("highlight");
     }

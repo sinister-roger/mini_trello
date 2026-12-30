@@ -238,3 +238,7 @@ h2 {
   background-color: goldenrod;
   outline: 2px solid black;
 }
+
+.cardHighlight {
+  background-color: rgba(143, 255, 112, 0.602);
+}

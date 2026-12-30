@@ -169,14 +169,16 @@ function dover(element) {
 
   //eventlistener: dragenter
   element.addEventListener("dragenter", function (event) {
-    console.log("element");
+    console.log("entered:", element.id );
     element.classList.add("highlight");
   });
 
   //eventlistener: dragleave
   element.addEventListener("dragleave", function (event) {
     console.log("element");
-    element.classList.remove("highlight");
+    if (!element.contains(event.relatedTarget)) {
+      element.classList.remove("highlight");
+    }
   });
 }
 
@@ -191,6 +193,7 @@ function ddrop(element, status) {
     event.preventDefault();
     const id = event.dataTransfer.getData("text/plain");
     if (id === "") return;
+    element.classList.remove("highlight");
     updateTask(id, status);
     saveTasks(tasks);
     renderTasks();

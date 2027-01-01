@@ -4,7 +4,7 @@ A simple task management application. It allows users to create, edit, delete, a
 
 ## Live DEMO
 
-[View Mini Trello](https://sinister-roger.github.io/mini-trello/)
+[View Mini Trello](https://sinister-roger.github.io/mini_trello/)
 
 ## Screenshots
 
@@ -32,7 +32,7 @@ A simple task management application. It allows users to create, edit, delete, a
 
 ## How to Use
 
-1. Open the [live demo](https://sinister-roger.github.io/mini-trello/)
+1. Open the [live demo](https://sinister-roger.github.io/mini_trello/)
 2. Enter the task title and description.
 3. Choose a status and create your task.
 4. Use the dropdown menu or drag and drop cards to change their status.
